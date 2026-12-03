@@ -1,0 +1,152 @@
+<title>サッカー人生スロット</title>
+<meta name="description" content="小学1年から1年ずつスロットを回して、サッカー人生を送る。確率は現実どおり。プロになれるのは約290人に1人。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<div id="app">
+
+  <!-- スタート -->
+  <section id="screen-start" class="screen active">
+    <div class="start-top">
+      <div class="logo"><span class="ball">⚽</span>サッカー人生スロット</div>
+      <div class="hero">
+        <div class="hero-sub">同い年のサッカー少年</div>
+        <div class="hero-num"><span class="num">50,000</span>人</div>
+        <p class="hero-copy">確率は現実どおり。<br>プロになれるのは <b>約290人に1人</b>。</p>
+      </div>
+    </div>
+    <form id="start-form" class="panel" autocomplete="off">
+      <label class="field-label" for="name">名前</label>
+      <input id="name" maxlength="8" placeholder="未入力ならランダム">
+
+      <div class="field-label">どちらで生きる？</div>
+      <div class="seg" id="seg-role">
+        <button type="button" data-role="fp" class="on">フィールドプレイヤー</button>
+        <button type="button" data-role="gk">ゴールキーパー</button>
+      </div>
+
+      <div id="pos-wrap">
+        <div class="field-label">ポジション</div>
+        <div class="seg seg3" id="seg-pos">
+          <button type="button" data-pos="FW"><b>FW</b><small>フォワード</small></button>
+          <button type="button" data-pos="MF" class="on"><b>MF</b><small>ミッドフィルダー</small></button>
+          <button type="button" data-pos="DF"><b>DF</b><small>ディフェンダー</small></button>
+        </div>
+      </div>
+      <p class="stat-note" id="stat-note"></p>
+
+      <button type="submit" class="btn-main" id="btn-start">はじめる<small id="life-count">1回目の人生</small></button>
+    </form>
+    <div class="start-foot">
+      <button type="button" class="link" data-open="modal-sources">確率と出典</button>
+      <span id="best-record"></span>
+    </div>
+  </section>
+
+  <!-- スロット -->
+  <section id="screen-game" class="screen">
+    <header class="g-head">
+      <div class="g-year"><span id="g-year">小学1年</span><span class="g-team" id="g-team">サッカースクール</span></div>
+      <div class="g-right"><span class="badge" id="g-kind"></span><button class="icon" id="btn-mute" title="音">🔊</button></div>
+    </header>
+    <div class="g-name"><span id="g-pos" class="pos-chip">MF</span><span id="g-name">名前</span></div>
+
+    <div class="g-total">
+      <div class="t-box"><div class="t-label">総合</div><div class="t-num" id="g-total">0</div></div>
+      <div class="t-rank"><div class="t-label">同学年 50,000人中</div><div class="r-num"><span id="g-rank">-</span><small>位</small></div><div class="t-top" id="g-top"></div></div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="g-msg" id="g-msg">タップして1年を回す</div>
+    <div class="g-left" id="g-left"></div>
+
+    <div class="g-ctrl">
+      <button class="btn-sub" id="btn-auto">オート</button>
+      <button class="btn-spin" id="btn-spin">回す</button>
+      <button class="btn-sub" id="btn-skip">一気に</button>
+    </div>
+    <div class="rush-band" id="rush-band">成長期 RUSH 中</div>
+  </section>
+
+  <!-- 分かれ道 -->
+  <section id="screen-fork" class="screen">
+    <div class="f-stage" id="f-stage">中学進学</div>
+    <div class="f-tour" id="f-tour"></div>
+    <div class="f-me">
+      <div>総合 <b id="f-total">0</b></div>
+      <div id="f-top">同学年の上位 12%</div>
+    </div>
+    <div class="f-scout" id="f-scout"></div>
+    <div class="f-opts" id="f-opts"></div>
+    <p class="f-cap" id="f-cap"></p>
+  </section>
+
+  <!-- プロ -->
+  <section id="screen-pro" class="screen">
+    <div class="p-head">
+      <div class="p-title" id="p-title">プロ入り</div>
+      <div class="p-sub" id="p-sub"></div>
+    </div>
+    <div class="p-table-wrap">
+      <table class="p-table">
+        <thead><tr><th>年齢</th><th>所属</th><th>出場</th><th id="p-col">得点</th><th></th></tr></thead>
+        <tbody id="p-rows"></tbody>
+      </table>
+    </div>
+    <div class="p-sum" id="p-sum"></div>
+    <button class="btn-main" id="btn-pro-next" disabled>結果を見る</button>
+  </section>
+
+  <!-- 結果 -->
+  <section id="screen-result" class="screen">
+    <div class="card" id="card"></div>
+    <div class="r-btns">
+      <a class="btn-x" id="btn-share" href="https://x.com/" target="_blank" rel="noopener">𝕏 でシェア</a>
+      <button class="btn-sub2" id="btn-save">画像にする</button>
+    </div>
+    <button class="btn-main" id="btn-again">もう1回<small id="again-count"></small></button>
+    <div class="start-foot"><button type="button" class="link" data-open="modal-sources">確率と出典</button></div>
+  </section>
+
+  <!-- 演出 -->
+  <div id="cutin" class="cutin"><div class="cutin-inner" id="cutin-inner"></div></div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<!-- 確率と出典 -->
+<div class="modal" id="modal-sources" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-x" data-close>×</button>
+    <h2>確率と出典</h2>
+    <p class="m-lead">1学年をまるごと（30万人ぶん）シミュレーションして、スカウトやプロの境目を現実の人数に合わせています。</p>
+    <table class="m-table" id="m-facts"></table>
+    <h3>スロットのしくみ</h3>
+    <ul class="m-list">
+      <li>毎年6つの能力それぞれに <span class="tg t0">灰</span><span class="tg t1">青</span><span class="tg t2">緑</span><span class="tg t3">赤</span><span class="tg t4">金</span><span class="tg t5">虹</span> が出ます（+0 〜 +18）。</li>
+      <li>隠れた<b>素質（設定1〜6）</b>と<b>成長の型（早熟・普通・晩成）</b>で出やすさが変わります。</li>
+      <li>Jのアカデミーは伸びやすいけれど、試合に出られないと伸び止まります。部活はレギュラーになりやすく、試合で伸びます。</li>
+      <li>小6・中3・高3・大4に大会があり、結果と立場がスカウトの評価に入ります。</li>
+    </ul>
+    <h3>出典</h3>
+    <ul class="m-list" id="m-sources"></ul>
+    <p class="m-note">クラブ名・人物はすべて架空です。</p>
+  </div>
+</div>
+
+<!-- 結果の画像 -->
+<div class="modal" id="modal-image" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-x" data-close>×</button>
+    <h2>結果の画像</h2>
+    <p class="m-lead">スマホは画像を長押し、パソコンは右クリックで保存できます。</p>
+    <img id="card-img" class="card-img" alt="結果カードの画像">
+  </div>
+</div>
+
+<canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+<script src="js/data.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
